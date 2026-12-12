@@ -1,0 +1,10 @@
+{
+  "description": "A six-page website featuring custom logos on each page icon, helping visitors quickly recognize and navigate its sections.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
