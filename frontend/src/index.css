@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --color-base: #f8f5ee;
+  --color-panel: #fffdf8;
+  --color-shell: #fffcf4;
+  --color-selected: #e0eadb;
+  --color-line: #d7d0c0;
+  --color-muted: #54594e;
+  --color-signal: #305640;
+  --color-ink: #242820;
+  --color-clay: #853f29;
+  --color-peach: #f7e3d8;
+  --color-lilac: #ece4f5;
+  --color-butter: #f6ebc9;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body { @apply bg-base text-ink; }
+  :focus-visible { outline: 2px solid #305640; outline-offset: 3px; }
+}

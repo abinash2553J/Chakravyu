@@ -2,7 +2,7 @@
 
 **HackOdisha (NIT Rourkela) | Track: Open Innovation**
 
-**Chakravyu** is an integrated geospatial, hydrometeorological, and infrastructure resilience decision-support platform built for **Odisha coastal preparedness** and academic evaluation. It synthesizes historical rainfall anomalies, multi-basin tropical cyclone best-track analytics, geospatial infrastructure exposure, and deterministic cascading disruption simulations into a unified interactive Streamlit web application.
+**Chakravyu** is an integrated geospatial, hydrometeorological, and infrastructure resilience decision-support platform built for **Odisha coastal preparedness** and academic evaluation. It synthesizes historical rainfall anomalies, multi-basin tropical cyclone best-track analytics, geospatial infrastructure exposure, and deterministic cascading disruption simulations into interactive Streamlit and React dashboards.
 
 ---
 
@@ -29,7 +29,7 @@
 2. **Layer 2 — Data Preparation & Validation:** Standardized ISO-8601 dates, `EPSG:4326` coordinates, metric `EPSG:32645` projections, and canonical district keys.
 3. **Layer 3 — Analytical Modules:** Schema-validated datasets (`data/processed/`) and modular Python APIs (`src/modules/`).
 4. **Layer 4 — Cascade Simulation Engine:** `NetworkX` directed graph ingestion, stage-wise propagation, and scenario comparison APIs.
-5. **Layer 5 — Streamlit Web Application:** Six-page interactive dashboard powered by Plotly and Folium.
+5. **Layer 5 — Web Applications:** Six-page Streamlit dashboard, plus a React frontend backed by FastAPI and the existing Python analytics.
 
 ---
 
@@ -48,6 +48,8 @@
 ```text
 Chakravyu/
 ├── app.py                              # Main Streamlit entry point & Overview page
+├── api.py                              # FastAPI endpoints for the React dashboard
+├── code/                               # React + Vite frontend
 ├── pages/                              # Multipage Streamlit views
 │   ├── 01_Rainfall_Intelligence.py
 │   ├── 02_Cyclone_Hurricane_Explorer.py
@@ -96,6 +98,24 @@ python -m pytest -v tests/
 # 5. Launch the Streamlit app
 streamlit run app.py
 ```
+
+### React dashboard with FastAPI
+
+The React dashboard reads the processed datasets through FastAPI; cascade comparisons run through the Python NetworkX engine. Start both processes in separate terminals from the repository root:
+
+```powershell
+# Terminal 1: API
+uvicorn api:app --reload --port 8000
+```
+
+```powershell
+# Terminal 2: React development server
+cd code
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev
+```
+
+Open `http://localhost:8443`. For a single-process preview, build React with `corepack pnpm build` inside `code`, then start FastAPI; it serves `code/dist` when that directory exists. Restart FastAPI after regenerating the dependency datasets so its cached graph is refreshed.
 
 ---
 

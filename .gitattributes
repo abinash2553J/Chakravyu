@@ -1,0 +1,1 @@
+frontend/public/** !text !filter !merge !diff
